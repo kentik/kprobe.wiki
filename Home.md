@@ -36,6 +36,19 @@ The `--dns` flag enables DNS mode which ignores all traffic except DNS over UDP 
 
 The DNS endpoint can be overridden with the `--dns-url <URL>` flag.
 
+Example usage:
+
+```
+kprobe -i <interface> --email <kentik API user email> --token <kentik API access token> --device-name <name> --dns
+```
+
+Then, to enable it on the server side, run:
+```
+kt ops admin ott on device_id target_host.
+```
+
+Where target_host is a FQDN like `c199.iad1.kentik.com`
+
 ## RADIUS mode
 
 The `--radius` flag enables RADIUS mode which ignores all traffic except RADIUS UDP traffic on ports 1812 and 1813. In this mode RADIUS accounting requests with a user name and IP address are used to populate custom dimensions. Normal flow records are not generated in this mode.
