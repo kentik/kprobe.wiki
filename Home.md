@@ -90,9 +90,13 @@ When the `--status-host <host>` and `--status-port <port>` flags are supplied kp
 
 # Advanced flags
 
-## `--fanout <group>`
+## `--fanout-group <group>`
 
-When capturing large volumes of traffic a single kprobe instance may not be able to handle the full traffic volume. In this scenario multiple kprobe instances may be started with the `--fanout <group>` flag and captured traffic will be balanced across all instances in the same group.
+This is the important one when capturing large volumes of traffic a single kprobe instance may not be able to handle the full traffic volume. In this scenario multiple kprobe instances may be started with the `--fanout <group>` flag and captured traffic will be balanced across all instances in the same group.
+
+## `--fanout-mode <hash|cpu>`
+
+changes the algorithm used to select which packets go to which process, cpu is a good choice if the NIC is steering all packets for a given flow to the same CPU. The default is hash which selects packets based on their 5-tuple hash
 
 ## `--filter <filter>`
 
